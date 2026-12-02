@@ -412,7 +412,10 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 input[type=color]{width:100%;height:38px;border:0;border-radius:9px;background:var(--velvet-3);padding:4px;cursor:pointer}
 .serial-row{display:flex;gap:8px}
 .search{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
-.search input[type=search]{width:100%;background:var(--velvet-3);border:1px solid var(--velvet-4);border-radius:10px;padding:11px 13px 11px 38px;color:var(--screen);background-image:radial-gradient(circle at 17px 50%,transparent 5px,var(--dust) 5.5px,var(--dust) 7px,transparent 7.5px);background-repeat:no-repeat}
+.search input[type=search]{width:100%;background:var(--velvet-3);border:1px solid var(--velvet-4);border-radius:10px;padding:11px 13px 11px 40px;color:var(--screen)}
+.search-row{position:relative}
+.s-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dust);pointer-events:none}
+.search-row:focus-within .s-ic{color:var(--brass-hi)}
 .search input[type=search]:focus{border-color:var(--brass)}
 .hint{margin:0;font-size:13px;color:var(--dust)}
 .results{display:flex;flex-direction:column;gap:4px;max-height:330px;overflow:auto}
@@ -572,6 +575,81 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
   #dlMenu>summary,#shareBtn,#newBtn{width:100%;justify-content:center;text-align:center;padding-left:4px;padding-right:4px;font-size:15px}
   .stage>.tpl-title,.stage>.templates,.stage>.st-head,.stage>.stickers{order:9}
 }
+/* ===== eye-catchers ===== */
+/* the ticket tilts toward you and catches the light */
+.beam{position:relative}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform}
+.holo-fx.glare-fx{mix-blend-mode:screen;opacity:.55}
+/* printed out of a slot */
+.slot{position:absolute;left:2.5%;right:2.5%;height:10px;border-radius:6px;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s .2s;
+  background:linear-gradient(#000,#1a0d14);box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(var(--glow),.45),0 -1px 0 rgba(0,0,0,.4)}
+.slot.on{opacity:1;transition-delay:0s}
+.printwin{position:relative;transform-style:preserve-3d}
+.printwin.printing{clip-path:inset(0 -80px -80px -80px)}
+.tilt.printing{animation:printOut 1.55s cubic-bezier(.33,.62,.3,1) both}
+@keyframes printOut{0%{transform:translateY(-102%)}30%{transform:translateY(-62%)}42%{transform:translateY(-58%)}78%{transform:translateY(-3%)}100%{transform:translateY(0)}}
+/* poster glow: the colours of the poster light up the room */
+@property --pg1{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,0)}
+@property --pg2{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,0)}
+@property --pg-amt{syntax:'<number>';inherits:true;initial-value:0}
+:root{--pg1:rgba(0,0,0,0);--pg2:rgba(0,0,0,0);--pg-amt:0;transition:--pg1 1.1s ease,--pg2 1.1s ease,--pg-amt .8s ease}
+.pglow{position:absolute;left:-7%;right:-7%;z-index:-1;pointer-events:none;filter:blur(54px);
+  background:radial-gradient(50% 56% at 26% 50%,color-mix(in oklab,var(--pg1) calc(var(--pg-amt)*100%),transparent),transparent 74%),
+             radial-gradient(46% 52% at 76% 50%,color-mix(in oklab,var(--pg2) calc(var(--pg-amt)*88%),transparent),transparent 74%)}
+.shared{position:relative}
+.stage{isolation:isolate}
+@media (max-width:980px){.stage{position:relative}}
+.shared{isolation:isolate}
+#viewMake,.shared{overflow-x:clip}
+#pageGlow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,color-mix(in oklab,var(--pg1) calc(var(--pg-amt)*26%),transparent),transparent 70%)}
+.tp-glow{display:flex;align-items:center;gap:12px;margin:12px 2px 2px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;grid-column:1/-1}
+.tp-glow span{display:flex;flex-direction:column}
+.tp-glow small{color:var(--dust);font-size:12.5px}
+/* now showing */
+.now{max-width:1500px;margin:0 auto;padding:0 28px 6px}
+.now-in{display:flex;align-items:center;gap:14px;min-height:44px;border-block:1px solid var(--line);overflow:hidden}
+.now-lbl{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 var(--ui-font,inherit);letter-spacing:.02em;color:var(--on-accent);background:var(--brass);padding:6px 10px 6px 8px;border-radius:7px}
+.now-lbl svg{width:14px;height:14px}
+.now-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)}
+.now-track{display:flex;width:max-content;animation:nowRoll var(--now-dur,60s) linear infinite}
+.now-view:hover .now-track,.now-view:focus-within .now-track{animation-play-state:paused}
+.now-track a{display:inline-flex;align-items:baseline;gap:7px;padding:10px 18px 10px 0;color:var(--screen);text-decoration:none;white-space:nowrap;font-size:14.5px}
+.now-track a::after{content:"";width:5px;height:5px;margin-left:12px;border-radius:50%;background:var(--brass);align-self:center;opacity:.7}
+.now-track a b{font-weight:600}
+.now-track a small{color:var(--dust);font-size:13px}
+.now-track a:hover b,.now-track a:focus-visible b{color:var(--brass-hi);text-decoration:underline;text-underline-offset:3px}
+@keyframes nowRoll{to{transform:translateX(-50%)}}
+@media (max-width:620px){.now{padding:0 16px 4px}.now-lbl span{display:none}.now-lbl{padding:6px}}
+/* year in tickets */
+.yr-btn{border-color:rgba(var(--glow),.55);background:linear-gradient(135deg,rgba(var(--glow),.16),rgba(var(--glow),.04))}
+.yr-btn svg{width:16px;height:16px;margin-right:6px;vertical-align:-3px;color:var(--brass-hi)}
+.yr-card{width:min(460px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;gap:12px;overflow:auto}
+.yr-card h3{margin:0}
+.yr-prev{display:block;width:100%;aspect-ratio:1080/1920;max-height:62dvh;object-fit:contain;border-radius:14px;background:var(--velvet);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.yr-years{display:flex;gap:6px;flex-wrap:wrap}
+.yr-years[hidden]{display:none}
+/* the marquee lights run */
+.marquee.has-bulbs::before{border-color:transparent;filter:none}
+.bulbs{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 3px rgba(var(--glow),.55));animation:bulbsIn 1.1s ease both}
+.bulbs i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--brass);opacity:.4;animation:chase 1.6s steps(1,end) infinite}
+.bulbs i.p1{animation-delay:-1.0667s}.bulbs i.p2{animation-delay:-.5333s}
+.marquee:hover .bulbs i{animation-duration:.8s}.marquee:hover .bulbs i.p1{animation-delay:-.5333s}.marquee:hover .bulbs i.p2{animation-delay:-.2667s}
+@keyframes chase{0%{opacity:1;background:var(--brass-hi);box-shadow:0 0 7px 1px rgba(var(--glow),.9)}33.33%,100%{opacity:.4;background:var(--brass);box-shadow:none}}
+@keyframes bulbsIn{0%{opacity:0}35%{opacity:.8}50%{opacity:.3}100%{opacity:1}}
+/* december snow */
+.snowcap{position:absolute;left:4px;right:4px;top:-8px;height:16px;pointer-events:none;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+.flakes{position:absolute;left:-14px;right:-14px;top:-18px;bottom:-26px;pointer-events:none;overflow:hidden;z-index:1}
+.flakes i{position:absolute;top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.25);opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}12%{opacity:.9}85%{opacity:.75}100%{transform:translate(var(--dx,8px),calc(100% + 140px));opacity:0}}
+/* header: the people button says what it is on wide screens */
+#peopleBtn .pb-lbl{display:none}
+@media (min-width:981px){#peopleBtn{width:auto;gap:8px;padding:0 14px 0 12px!important}#peopleBtn .pb-lbl{display:inline;font-weight:600}}
+.people-sug{margin:12px 2px 4px;font-size:13px;color:var(--dust)}
+/* shared ticket on phones: the way in comes first */
+@media (max-width:620px){#sharedBar>#sMake{order:-1;flex:1 1 100%;justify-content:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){
+  .tilt.printing{animation:none}.bulbs,.bulbs i{animation:none}.bulbs i{opacity:1}.flakes{display:none}.now-track{animation:none}.now-view{overflow-x:auto}
+  :root{transition:none}}
 </style>
 </head>
 <body>
@@ -586,7 +664,7 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
   </nav>
   <div class="tools">
   <div class="account" id="account" hidden>
-    <button type="button" class="btn icon-btn" id="peopleBtn" aria-label="Find people" title="Find people" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg></button>
+    <button type="button" class="btn icon-btn" id="peopleBtn" aria-label="Find people" title="Find people" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg><span class="pb-lbl">People</span></button>
     <button type="button" class="btn" id="loginBtn">Log in</button>
     <button type="button" class="btn whoami" id="whoami" hidden aria-haspopup="dialog"></button>
   </div>
@@ -613,7 +691,8 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
         <div class="search" id="searchBox">
           <div class="search-row">
             <label class="sr" for="q">Search for a film</label>
-            <input type="search" id="q" placeholder="Search for a film or series to fill everything in" autocomplete="off">
+            <svg class="s-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></svg>
+            <input type="search" id="q" placeholder="Search a film or series" autocomplete="off">
           </div>
           <p class="hint" id="searchHint" hidden></p>
           <div class="results" id="results" role="listbox" aria-label="Search results"></div>
@@ -660,7 +739,7 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
         <label class="toggle"><input type="checkbox" name="home"> Watched at home</label>
         <div class="f full cine-f"><label class="f"><span id="lblCinema">Cinema</span><input type="text" name="cinema" maxlength="40" id="cinemaIn" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cineList" autocomplete="off"></label>
           <div class="cine-pop" id="cinePop" hidden><ul id="cineList" role="listbox" aria-label="Cinemas"></ul><p class="cine-note" id="cineNote"></p></div></div>
-        <label class="f" data-cinema><span>Screen</span><input type="text" name="screen" maxlength="16" placeholder="Saal 2"></label>
+        <label class="f" data-cinema><span>Screen</span><input type="text" name="screen" maxlength="16" placeholder="Screen 2"></label>
         <label class="f" data-home hidden><span>Via</span><input type="text" name="platform" maxlength="20" placeholder="MUBI, Blu-ray…"></label>
         <label class="f"><span>Format</span>
           <select name="format"><option value="">None</option><option>2D</option><option>3D</option><option>35mm</option><option>70mm</option><option>IMAX</option><option>Dolby Cinema</option><option>4DX</option><option>OmU</option><option>OV</option><option>4K UHD</option><option>Blu-ray</option><option>Streaming</option></select>
@@ -849,6 +928,7 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
     <h3 id="peopleTitle">Find people</h3>
     <p class="hint">Search for someone by their username. Only people who made their wall public show up.</p>
     <div class="people-search"><span aria-hidden="true">@</span><input type="search" id="peopleQ" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="21" aria-label="Username"></div>
+    <p class="people-sug" id="peopleSug" hidden>Public walls to explore</p>
     <ul class="people-list" id="peopleList" aria-live="polite"></ul>
     <p class="hint" id="peopleNote"></p>
     <div class="share-actions"><span class="spacer"></span><button type="button" class="btn" id="peopleClose">Close</button></div>
@@ -1522,6 +1602,7 @@ const FOILS = {
   rainbow: ['#ff6fd8', '#ffd86e', '#7dffb2', '#6fd0ff', '#b48cff'],
   gold: ['#fff0b3', '#d6a03c', '#fff9e0', '#b07c24', '#ffe08a'],
   silver: ['#ffffff', '#a7b3c4', '#f2f5fa', '#7f8ca0', '#e6ebf2'],
+  glare: ['#ffffff'], // not a foil: the soft light that slides over every ticket as it tilts
 };
 let foilLines = null;
 function foilLinesPattern(g) {
@@ -1534,6 +1615,17 @@ function foilLinesPattern(g) {
 }
 // paints the foil colours for a tilt of tx, ty (each -1..1) into g
 function paintFoil(g, w, h, kind, tx = 0, ty = 0) {
+  if (kind === 'glare') {
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    const gx = w * (.5 + tx * .55), gy = h * (.35 + ty * .7), rg = g.createRadialGradient(gx, gy, 0, gx, gy, w * .5);
+    rg.addColorStop(0, 'rgba(255,255,255,.5)'); rg.addColorStop(.3, 'rgba(255,255,255,.16)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    // a faint band of light across the paper
+    const bx = w * (.5 + tx * .7), band = g.createLinearGradient(bx - w * .22, 0, bx + w * .22, h);
+    band.addColorStop(0, 'rgba(255,255,255,0)'); band.addColorStop(.5, 'rgba(255,255,255,.12)'); band.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = band; g.fillRect(0, 0, w, h);
+    return;
+  }
   const cols = FOILS[kind] || FOILS.rainbow, len = Math.hypot(w, h);
   const ang = .55 + tx * .45 + ty * .2;
   const cx = w / 2 - tx * w * .45, cy = h / 2 - ty * h * .45;
@@ -1607,9 +1699,21 @@ function renderStory(s, img, frontC, backC) {
     ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24;
     ctx.drawImage(src, -tw / 2, -th / 2, tw, th); ctx.restore();
   };
-  put(frontC, 760, -0.045);
-  put(backC, 1210, 0.035);
-  text(ctx, (s.letterboxd || '').trim() ? '@' + s.letterboxd.trim().replace(/^@/, '') : (s.loggedBy || ''), 540, 1780, { font: font(34, F.inst, 600), color: 'rgba(255,255,255,.85)', align: 'center' });
+  // with a poster, the poster itself sits on top, sharp, like the one-sheet in the lobby
+  if (img) {
+    const pw = 320, ph = 480, px = 540 - pw / 2, py = 120;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26;
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 16); else ctx.rect(px, py, pw, ph);
+    ctx.fillStyle = '#000'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.clip();
+    drawCover(ctx, img, px, py, pw, ph, +s.posterX || .5, .5); ctx.restore();
+    put(frontC, 880, -0.04);
+    put(backC, 1330, 0.032);
+  } else {
+    put(frontC, 760, -0.045);
+    put(backC, 1210, 0.035);
+  }
+  text(ctx, (s.letterboxd || '').trim() ? '@' + s.letterboxd.trim().replace(/^@/, '') : (s.loggedBy || ''), 540, img ? 1690 : 1640, { font: font(34, F.inst, 600), color: 'rgba(255,255,255,.85)', align: 'center' });
+  text(ctx, 'ticket-store.netlify.app', 540, 1850, { font: font(28, F.inst, 600), color: 'rgba(255,255,255,.55)', align: 'center', ls: 1 });
   return c;
 }
 
@@ -2755,6 +2859,43 @@ const I18N_ROWS = [
   ['Made {n} tickets from your Letterboxd diary.', 'Letterboxd günlüğünden {n} bilet yapıldı.', '{n} Tickets aus deinem Letterboxd-Tagebuch gemacht.'],
   ['Made 1 ticket from your Letterboxd diary.', 'Letterboxd günlüğünden 1 bilet yapıldı.', '1 Ticket aus deinem Letterboxd-Tagebuch gemacht.'],
   ['Made {n} of {total} tickets. The rest couldn\'t be saved.', '{total} biletten {n} tanesi yapıldı. Kalanlar kaydedilemedi.', '{n} von {total} Tickets gemacht. Der Rest konnte nicht gespeichert werden.'],
+  // eye-catchers and first-visit fixes
+  ['Search a film or series', 'Film ya da dizi ara', 'Film oder Serie suchen'],
+  ['People', 'Kişiler', 'Leute'],
+  ['Public walls to explore', 'Göz atabileceğin herkese açık duvarlar', 'Öffentliche Wände zum Stöbern'],
+  ['Find your film or series', 'Filmini ya da diziyi bul', 'Finde deinen Film oder deine Serie'],
+  ['Type a title and pick a film or a series from the list. The poster, director and year fill in by themselves, and for a series you can pick the season and episode.', 'Bir isim yaz ve listeden bir film ya da dizi seç. Afiş, yönetmen ve yıl kendiliğinden dolar; dizilerde sezonu ve bölümü de seçebilirsin.', 'Gib einen Titel ein und wähl einen Film oder eine Serie aus der Liste. Poster, Regie und Jahr füllen sich von selbst aus, und bei Serien kannst du Staffel und Folge wählen.'],
+  ['Add the date, time and cinema, and pick your seat on the seat map. Watched it at home? Switch on "Watched at home".', 'Tarihi, saati ve sinemayı ekle, koltuğunu salon planından seç. Evde mi izledin? "Evde izledim"i aç.', 'Trag Datum, Uhrzeit und Kino ein und such dir deinen Platz im Saalplan aus. Zu Hause geschaut? Schalte „Zu Hause geschaut“ ein.'],
+  ['Your collection', 'Koleksiyonun', 'Deine Sammlung'],
+  ['Everything you save lands in My tickets, as a wall or an album you can flip through. Already log films on Letterboxd? Import your diary there and every entry becomes a ticket.', 'Kaydettiğin her şey Biletlerim\'de durur: duvar olarak ya da sayfalarını çevirebileceğin bir albüm olarak. Filmlerini zaten Letterboxd\'da mı tutuyorsun? Günlüğünü oradan içe aktar, her kayıt bir bilete dönüşsün.', 'Alles, was du speicherst, landet in Meine Tickets, als Wand oder als Album zum Durchblättern. Du führst schon ein Letterboxd-Tagebuch? Importier es dort, und aus jedem Eintrag wird ein Ticket.'],
+  ['Click the ticket to see the back.', 'Arka yüzü görmek için bilete tıkla.', 'Klick auf das Ticket, um die Rückseite zu sehen.'],
+  ['Click one to put it on the side you\'re looking at.', 'Baktığın yüze eklemek için birine tıkla.', 'Klick einen an, um ihn auf die aktuelle Seite zu kleben.'],
+  ['Tip: drag the right end of a ticket to tear it.', 'İpucu: bileti yırtmak için sağ ucunu sağa sürükle.', 'Tipp: Zieh das rechte Ende eines Tickets nach rechts, um es zu zerreißen.'],
+  ['Eighteen designs, from classic paper to VHS, Tokyo or a boarding pass. Click one to try it.', 'Klasik kâğıttan VHS\'e, Tokyo\'dan biniş kartına on sekiz tasarım. Denemek için birine tıkla.', 'Achtzehn Designs, von klassischem Papier bis VHS, Tokio oder Bordkarte. Klick eins an, um es auszuprobieren.'],
+  ['Click a sticker to put it on your ticket, then drag it where you like.', 'Biletine eklemek için bir çıkartmaya tıkla, sonra istediğin yere sürükle.', 'Klick einen Sticker an, um ihn aufs Ticket zu kleben, und zieh ihn dann, wohin du willst.'],
+  ['Click the ticket to see the back. Your rating and a note go there, under "Your take".', 'Arka yüzü görmek için bilete tıkla. Puanın ve notun "Senin yorumun" bölümünden oraya gelir.', 'Klick auf das Ticket, um die Rückseite zu sehen. Deine Bewertung und eine Notiz kommen dorthin, unter „Deine Meinung“.'],
+  ['Make yours for {title}', '{title} için kendi biletini yap', 'Mach deins für {title}'],
+  ['Poster glow', 'Afiş ışıltısı', 'Poster-Leuchten'],
+  ['The poster\'s colours light up the page.', 'Afişin renkleri sayfayı aydınlatır.', 'Die Farben des Posters bringen die Seite zum Leuchten.'],
+  ['Now showing', 'Vizyonda', 'Jetzt im Programm'],
+  ['Tickets people just made', 'Az önce yapılan biletler', 'Tickets, die gerade gemacht wurden'],
+  ['My year in tickets', 'Biletlerle yılım', 'Mein Jahr in Tickets'],
+  ['Your {year} in tickets', 'Biletlerle {year} yılın', 'Dein {year} in Tickets'],
+  ['Your films and series, counted up on one picture. Post it to your story or keep it.', 'Filmlerin ve dizilerin tek bir görselde. Hikâyende paylaş ya da sakla.', 'Deine Filme und Serien, zusammengezählt auf einem Bild. Teil es in deiner Story oder behalt es.'],
+  ['ticket', 'bilet', 'Ticket'],
+  ['tickets', 'bilet', 'Tickets'],
+  ['hours watched', 'saat izlendi', 'Stunden geschaut'],
+  ['in a cinema', 'sinemada', 'im Kino'],
+  ['at home', 'evde', 'zu Hause'],
+  ['series episode', 'dizi bölümü', 'Serienfolge'],
+  ['series episodes', 'dizi bölümü', 'Serienfolgen'],
+  ['Most visited cinema', 'En çok gidilen sinema', 'Häufigstes Kino'],
+  ['Most watched director', 'En çok izlenen yönetmen', 'Häufigste Regie'],
+  ['Highest rated', 'En yüksek puan', 'Beste Wertung'],
+  ['Busiest month', 'En yoğun ay', 'Stärkster Monat'],
+  ['Screen 2', 'Salon 2', 'Saal 2'],
+  ['Share as a story', 'Hikâye olarak paylaş', 'Als Story teilen'],
+  ['Instagram, WhatsApp and more', 'Instagram, WhatsApp ve dahası', 'Instagram, WhatsApp und mehr'],
 ];
 // words drawn on the tickets themselves
 const TICKET_ROWS = [
@@ -2840,13 +2981,31 @@ function makeSerial() {
   for (let i = 0; i < 6; i++) r += c[Math.floor(Math.random() * c.length)];
   return 'TKT-' + r;
 }
+// the example ticket speaks the visitor's language
+const SAMPLE_TEXT = {
+  en: { tagline: 'A man walks out of the desert and tries to go home.', cinema: 'Arthouse Cinema', screen: 'Screen 2', format: '35mm' },
+  tr: { tagline: 'Bir adam çölden çıkıp evine dönmeye çalışır.', cinema: 'Sanat Sineması', screen: 'Salon 2', format: '35mm' },
+  de: { tagline: 'Ein Mann kommt aus der Wüste und versucht, nach Hause zu finden.', cinema: 'Programmkino', screen: 'Saal 2', format: '35mm' },
+};
+const sampleText = () => SAMPLE_TEXT[LANG] || SAMPLE_TEXT.en;
+// on a computer you click; on a phone you tap
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const CLICK_WORDS = {
+  'Tap the ticket to see the back.': 'Click the ticket to see the back.',
+  'Tap one to put it on the side you\'re looking at.': 'Click one to put it on the side you\'re looking at.',
+  'Tip: swipe the right end of a ticket to tear it.': 'Tip: drag the right end of a ticket to tear it.',
+  'Eighteen designs, from classic paper to VHS, Tokyo or a boarding pass. Tap one to try it.': 'Eighteen designs, from classic paper to VHS, Tokyo or a boarding pass. Click one to try it.',
+  'Tap a sticker to put it on your ticket, then drag it where you like.': 'Click a sticker to put it on your ticket, then drag it where you like.',
+  'Tap the ticket to see the back. Your rating and a note go there, under "Your take".': 'Click the ticket to see the back. Your rating and a note go there, under "Your take".',
+};
+const tapText = s => (FINE && CLICK_WORDS[s]) || s;
 function defaults() {
   const t = TEMPLATES.classic;
   return {
-    id: null, title: 'Paris, Texas', tagline: 'A man walks out of the desert and tries to go home.',
+    id: null, title: 'Paris, Texas', tagline: sampleText().tagline,
     director: 'Wim Wenders', year: '1984', runtime: '147', poster: '',
     date: today(), time: '20:15', usFormat: false, home: false,
-    cinema: 'Arthouse Kino', screen: 'Saal 2', platform: '', format: 'OmU',
+    cinema: sampleText().cinema, screen: sampleText().screen, platform: '', format: sampleText().format,
     row: 'F', seat: '14', price: '9.50', currency: '€',
     rating: '4.5', liked: true, withWho: '', note: '', loggedBy: '', letterboxd: '',
     template: 'classic', paper: t.paper, ink: t.ink, accent: t.accent,
@@ -3137,7 +3296,7 @@ async function runSearch() {
       const year = ((tv ? mv.first_air_date : mv.release_date) || '').slice(0, 4);
       b.innerHTML = (mv.poster_path ? `<img alt="" loading="lazy" src="${TMDB_IMG}w92${mv.poster_path}">` : '<span class="noimg"></span>') + '<span><b></b><small></small></span>';
       b.querySelector('b').textContent = name; b.querySelector('b').setAttribute('translate', 'no');
-      b.querySelector('small').textContent = [tv ? tr('Series') : '', year, orig && orig !== name ? orig : ''].filter(Boolean).join(', ') || tr('Year unknown');
+      b.querySelector('small').textContent = [tv ? tr('Series') : tr('Film'), year, orig && orig !== name ? orig : ''].filter(Boolean).join(', ') || tr('Year unknown');
       b.addEventListener('click', () => tv ? chooseSeries(mv.id) : chooseFilm(mv.id));
       results.appendChild(b);
     }
@@ -3770,6 +3929,12 @@ $('#shareModal').addEventListener('click', e => { if (e.target.id === 'shareModa
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#shareModal').hidden) closeShare(); });
 
 let shared = null, sSide = 'front';
+// "Make yours for Dune": the shared film, ready for a ticket of your own
+function syncMakeBtn() {
+  const t = shared && String(shared.title || '').trim();
+  $('#sMake').textContent = t && t.length <= 28 ? tr('Make yours for {title}', { title: t }) : tr('Make your own ticket');
+}
+document.addEventListener('langchange', () => { if (shared) syncMakeBtn(); });
 function drawShared() {
   if (!shared) return;
   const img = getImg(shared.poster, drawShared);
@@ -3780,7 +3945,16 @@ function setSSide(v) { sSide = v; $('#sFlip').classList.toggle('is-back', v === 
 document.querySelectorAll('[data-sside]').forEach(b => b.addEventListener('click', () => setSSide(b.dataset.sside)));
 $('#sFlip').addEventListener('click', () => setSSide(sSide === 'front' ? 'back' : 'front'));
 $('#sDownload').addEventListener('click', () => shared && download(sSide, shared));
-$('#sMake').addEventListener('click', () => showView('make'));
+$('#sMake').addEventListener('click', () => {
+  // start a ticket for the same film, unless there's unsaved work of their own in the editor
+  if (shared && shared.title && (S.sample || !S.title || S.id)) {
+    const film = {}; for (const k of ['title', 'tagline', 'director', 'year', 'runtime', 'poster', 'kind', 'tvId', 'season', 'episode', 'episodeName']) film[k] = shared[k] || '';
+    S = { ...defaults(), ...film, home: !!shared.home, cinema: '', screen: '', format: '', row: '', seat: '', price: '', rating: '0', liked: false, note: '', withWho: '' };
+    fillForm(); syncUI();
+  }
+  showView('make'); window.scrollTo({ top: 0 });
+  if (typeof printTicket === 'function') printTicket('make');
+});
 $('#sSave').addEventListener('click', async () => {
   if (!shared) return;
   const stub = { ...defaults(), ...shared, id: 'stub-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), savedAt: Date.now() };
@@ -3801,7 +3975,7 @@ async function openSharedFromUrl() {
     const who = (shared.loggedBy || shared.letterboxd || '').trim();
     $('#sharedFrom').textContent = who ? `A ticket from ${who}` : 'Someone shared a ticket with you';
     $('#sharedBeam').hidden = false; $('#sharedBar').hidden = false;
-    $('#sharedNote').hidden = false; $('#sharedNote').textContent = 'Tap the ticket to see the back.';
+    $('#sharedNote').hidden = false; $('#sharedNote').textContent = tapText('Tap the ticket to see the back.'); syncMakeBtn();
     document.title = (shared.title || 'Ticket') + ' · Ticket Store';
     drawShared();
   } catch (e) {
@@ -3916,7 +4090,7 @@ function sharedFromProfile(t) {
   shared = { ...defaults(), ...t }; setSSide('front');
   $('#sharedFrom').textContent = tr('From @{u}\'s wall', { u: profile.username });
   $('#sharedBeam').hidden = false; $('#sharedBar').hidden = false; $('#sDownload').hidden = false; $('#sSave').hidden = false;
-  $('#sharedNote').hidden = false; $('#sharedNote').textContent = 'Tap the ticket to see the back.';
+  $('#sharedNote').hidden = false; $('#sharedNote').textContent = tapText('Tap the ticket to see the back.'); syncMakeBtn();
   $('#sBackProf').hidden = false;
   showView('shared'); drawShared(); window.scrollTo({ top: 0 });
 }
@@ -4113,6 +4287,7 @@ function holoFrame(t) {
   if (!HOLO.items.size || document.hidden) return;
   if (t - HOLO.last > 2500) { HOLO.gx = Math.sin(t / 1900) * .75; HOLO.gy = Math.cos(t / 2600) * .45; } // drifts by itself when nothing moves
   HOLO.tx += (HOLO.gx - HOLO.tx) * .1; HOLO.ty += (HOLO.gy - HOLO.ty) * .1;
+  if (HOLO.onFrame) HOLO.onFrame();
   for (const e of HOLO.items) {
     if (!e.vis || e.o.hidden) continue;
     const g = e.o.getContext('2d'), w = e.o.width, h = e.o.height;
@@ -4129,7 +4304,7 @@ addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !HOLO.it
 addEventListener('deviceorientation', e => { if (e.gamma == null || !HOLO.items.size) return; HOLO.gx = clamp1(e.gamma / 22); HOLO.gy = clamp1((e.beta - 45) / 22); HOLO.last = performance.now(); });
 let motionAsked = false; // iPhones ask once before a page may read the tilt
 addEventListener('touchend', () => {
-  if (motionAsked || !HOLO.items.size) return;
+  if (motionAsked || ![...HOLO.items].some(e => e.kind !== 'glare')) return;
   const D = window.DeviceOrientationEvent;
   if (D && typeof D.requestPermission === 'function') { motionAsked = true; D.requestPermission().catch(() => {}); }
 }, { passive: true });
@@ -4519,7 +4694,17 @@ $('#episodeSel').addEventListener('change', () => {
   });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const first = list.querySelector('a'); if (first) first.click(); } });
   const close = () => { modal.hidden = true; $('#peopleBtn').focus(); };
-  $('#peopleBtn').addEventListener('click', () => { modal.hidden = false; q.focus(); q.select(); });
+  // nothing typed yet: a few public walls to look at
+  let suggested = null;
+  const suggest = async () => {
+    if (!suggested) {
+      try { const r = await fetch('/api/people?suggest=1'); const d = await r.json(); suggested = r.ok ? (d.people || []) : []; } catch (e) { suggested = []; }
+    }
+    if (q.value.trim().replace(/^@/, '').length >= 2 || !suggested.length) return;
+    show(suggested, ''); note.textContent = ''; $('#peopleSug').hidden = false;
+  };
+  q.addEventListener('input', () => { $('#peopleSug').hidden = true; if (!q.value.trim()) suggest(); });
+  $('#peopleBtn').addEventListener('click', () => { modal.hidden = false; q.focus(); q.select(); if (!q.value.trim()) suggest(); });
   $('#peopleClose').addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
@@ -4686,16 +4871,17 @@ document.addEventListener('click', e => { if (e.target && e.target.id === 'empty
 
 /* ---------- quick guide: offered only during a browser's first visit ---------- */
 const GUIDE = [
-  ['#q', 'Find your film', 'Type a title. Pick it from the list and the poster, director and year fill in by themselves.'],
-  ['#form details:nth-of-type(2)', 'When and where', 'Add the date, time and cinema. Watched it at home? Switch on "Watched at home".'],
+  ['#q', 'Find your film or series', 'Type a title and pick a film or a series from the list. The poster, director and year fill in by themselves, and for a series you can pick the season and episode.'],
+  ['#form details:nth-of-type(2)', 'When and where', 'Add the date, time and cinema, and pick your seat on the seat map. Watched it at home? Switch on "Watched at home".'],
   ['#templates', 'Pick a style', 'Eighteen designs, from classic paper to VHS, Tokyo or a boarding pass. Tap one to try it.'],
   ['#stickerPick', 'Add stickers', 'Tap a sticker to put it on your ticket, then drag it where you like.'],
   ['.beam', 'Flip it over', 'Tap the ticket to see the back. Your rating and a note go there, under "Your take".'],
   ['.stagebar', 'Keep it and share it', 'Download a picture, make a share link, or save it to My tickets.'],
-  ['#tabWall', 'Bring your Letterboxd diary', 'Already log films on Letterboxd? Import your diary under My tickets and every entry becomes a ticket.'],
+  ['#tabWall', 'Your collection', 'Everything you save lands in My tickets, as a wall or an album you can flip through. Already log films on Letterboxd? Import your diary there and every entry becomes a ticket.'],
   ['#langMenu', 'Pick your language', 'Ticket Store speaks English, Turkish and German. The tickets change language too.'],
   ['#loginBtn', 'Keep tickets everywhere', 'Make a free account with just a username and password, and your tickets follow you to every device.'],
 ];
+GUIDE.forEach(g => { g[2] = tapText(g[2]); });
 let gStep = 0, gSteps = [];
 function guideVisible(sel) { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); return (r.width && r.height && !el.closest('[hidden]')) ? el : null; }
 function placeGuide() {
@@ -4741,6 +4927,435 @@ $('#guideBtn').addEventListener('click', startGuide);
   try { localStorage.setItem('stubs.visited', localStorage.getItem('stubs.visited') || String(Date.now())); } catch (e) {}
   if (first && !inArtifact && !new URLSearchParams(location.search).has('t') && location.pathname === '/') $('#guideBtn').hidden = false;
 })();
+
+/* ===== eye-catchers: the ticket prints itself, tilts and catches the light, the poster lights up the
+   page, "Now showing", your year in tickets, running marquee lights and December snow ===== */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- words for mouse users, and the example ticket in the visitor's language ---------- */
+if (FINE) for (const [el, en] of [[$('#flipHint'), 'Tap the ticket to see the back.'], [$('#tearHint'), 'Tip: swipe the right end of a ticket to tear it.'], [document.querySelector('.st-head .hint'), 'Tap one to put it on the side you\'re looking at.']]) if (el) el.textContent = tapText(en);
+function localSample() { if (!S.sample) return; Object.assign(S, sampleText()); fillForm(); schedule(); }
+localSample();
+document.addEventListener('langchange', localSample);
+
+/* ---------- tilt and glare ---------- */
+const TILTS = {};
+function tiltWrap(key, flipSel, frontSel, backSel, hFrontId, hBackId) {
+  const flip = $(flipSel); if (!flip) return;
+  // beam > slot + print window > tilt > flip: the window hides whatever hasn't come out of the slot yet
+  const t = document.createElement('div'); t.className = 'tilt';
+  const pw = document.createElement('div'); pw.className = 'printwin';
+  flip.parentNode.insertBefore(pw, flip); pw.appendChild(t); t.appendChild(flip);
+  const slot = document.createElement('div'); slot.className = 'slot'; slot.setAttribute('aria-hidden', 'true');
+  pw.parentNode.insertBefore(slot, pw);
+  const gf = document.createElement('canvas'); gf.className = 'holo-fx glare-fx'; gf.hidden = true;
+  const gb = document.createElement('canvas'); gb.className = 'holo-fx glare-fx back'; gb.hidden = true;
+  flip.append(gf, gb);
+  TILTS[key] = { t, pw, slot, flip, glare: { [hFrontId]: [gf, $(frontSel)], [hBackId]: [gb, $(backSel)] }, rx: 0, ry: 0 };
+}
+tiltWrap('make', '#flip', '#cFront', '#cBack', 'hFront', 'hBack');
+tiltWrap('shared', '#sFlip', '#sFront', '#sBack', 'hsFront', 'hsBack');
+
+// every time a ticket is drawn, its glare follows the new shape
+const baseHoloAttach = holoAttach;
+holoAttach = function (o, c, kind) {
+  baseHoloAttach(o, c, kind);
+  if (!o.id) return;
+  for (const k in TILTS) {
+    const g = TILTS[k].glare[o.id];
+    if (g) baseHoloAttach(g[0], g[1], REDUCED.matches ? '' : 'glare');
+  }
+};
+if (!REDUCED.matches) { schedule(); drawShared(); }
+
+let pressing = false;
+addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.flip')) pressing = true; }, { passive: true });
+addEventListener('pointerup', () => { pressing = false; }, { passive: true });
+addEventListener('pointercancel', () => { pressing = false; }, { passive: true });
+HOLO.onFrame = () => {
+  if (REDUCED.matches) return;
+  const still = pressing || !$('#stickerBar').hidden;
+  for (const k in TILTS) {
+    const T = TILTS[k];
+    if (T.t.classList.contains('printing') || !T.t.offsetParent) continue;
+    const calm = performance.now() - HOLO.last > 2500 ? .45 : 1; // when nobody moves, it only sways a little
+    const ry = still ? 0 : HOLO.tx * 6 * calm, rx = still ? 0 : -HOLO.ty * 4.5 * calm;
+    T.ry += (ry - T.ry) * .2; T.rx += (rx - T.rx) * .2;
+    T.t.style.transform = `rotateX(${T.rx.toFixed(2)}deg) rotateY(${T.ry.toFixed(2)}deg)`;
+  }
+};
+
+/* ---------- the ticket prints itself ---------- */
+const printTimers = {};
+function printTicket(key = 'make') {
+  const T = TILTS[key]; if (!T || REDUCED.matches) return;
+  if (!T.t.offsetParent) { requestAnimationFrame(() => setTimeout(() => printTicket(key), 60)); return; }
+  T.slot.style.top = (T.pw.offsetTop - 5) + 'px';
+  T.t.style.transform = ''; T.rx = T.ry = 0;
+  T.t.classList.remove('printing'); void T.t.offsetWidth; T.t.classList.add('printing'); T.pw.classList.add('printing');
+  T.slot.classList.add('on');
+  clearTimeout(printTimers[key]);
+  printTimers[key] = setTimeout(() => { T.t.classList.remove('printing'); T.pw.classList.remove('printing'); T.slot.classList.remove('on'); }, 1650);
+}
+for (const name of ['chooseFilm', 'chooseSeries']) {
+  const base = name === 'chooseFilm' ? chooseFilm : chooseSeries;
+  const wrapped = async id => { const before = S.title; await base(id); if (S.title && S.title !== before) printTicket('make'); };
+  if (name === 'chooseFilm') chooseFilm = wrapped; else chooseSeries = wrapped;
+}
+
+/* ---------- poster glow ---------- */
+const GLOW = { on: true, key: null, pal: null };
+try { GLOW.on = localStorage.getItem('stubs.glow') !== 'off'; } catch (e) {}
+const pageGlow = document.createElement('div'); pageGlow.id = 'pageGlow'; pageGlow.setAttribute('aria-hidden', 'true');
+document.body.prepend(pageGlow);
+function glowEl(beam) {
+  const g = document.createElement('div'); g.className = 'pglow'; g.setAttribute('aria-hidden', 'true');
+  beam.parentNode.insertBefore(g, beam);
+  const place = () => { const h = beam.offsetHeight; g.style.top = (beam.offsetTop - h * .32) + 'px'; g.style.height = (h * 1.64) + 'px'; };
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(beam);
+  place(); return place;
+}
+const placeGlows = [glowEl(document.querySelector('#viewMake .beam')), glowEl($('#sharedBeam'))];
+
+function hslOf(r, g, b) {
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return [h, s, l];
+}
+const hslCss = (h, s, l) => `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%)`;
+// the poster's two strongest colours, a little brightened so they glow on a dark room
+function posterPalette(img) {
+  const c = document.createElement('canvas'), W = 40, H = 60; c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  try { x.drawImage(img, 0, 0, W, H); } catch (e) { return null; }
+  let d; try { d = x.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+  const bins = Array.from({ length: 18 }, () => ({ w: 0, h: 0, s: 0, l: 0 }));
+  for (let i = 0; i < d.length; i += 4) {
+    const [h, s, l] = hslOf(d[i], d[i + 1], d[i + 2]); if (l < .08 || l > .92 || s < .12) continue;
+    const w = s * s * (1 - Math.abs(l - .5) * 1.4), b = bins[Math.floor(h / 20) % 18];
+    b.w += w; b.h += h * w; b.s += s * w; b.l += l * w;
+  }
+  const ranked = bins.map((b, i) => ({ ...b, i })).filter(b => b.w > 0).sort((a, b) => b.w - a.w);
+  if (!ranked.length) return null;
+  const pick = b => hslCss(b.h / b.w, Math.max(.55, Math.min(.9, b.s / b.w)), Math.max(.5, Math.min(.64, b.l / b.w)));
+  const a = ranked[0], b = ranked.find(r => Math.min(Math.abs(r.i - a.i), 18 - Math.abs(r.i - a.i)) >= 3) || ranked[1] || a;
+  return [pick(a), pick(b)];
+}
+function accentPalette(st) {
+  const hex = String(st.accent || ''); if (!/^#[0-9a-f]{6}$/i.test(hex)) return null;
+  const [h, s] = hslOf(parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16));
+  if (s < .15) return null;
+  return [hslCss(h, Math.max(.55, s), .52), hslCss((h + 28) % 360, Math.max(.5, s * .9), .56)];
+}
+function activeTicket() {
+  if (!$('#viewMake').hidden) return S;
+  if (!$('#viewShared').hidden && shared && !$('#sharedBeam').hidden) return shared;
+  return null;
+}
+function updateGlow() {
+  const st = activeTicket(), root = document.documentElement.style;
+  const light = getComputedStyle(document.documentElement).getPropertyValue('--scheme').trim() === 'light';
+  if (!GLOW.on || !st) { root.setProperty('--pg-amt', '0'); return; }
+  const key = (st.poster ? st.poster.length + ':' + st.poster.slice(-40) : 'a:' + st.accent);
+  let pal = key === GLOW.key ? GLOW.pal : undefined;
+  if (pal === undefined) {
+    if (st.poster) {
+      const img = getImg(st.poster, updateGlow);
+      if (!img) return; // comes back once the poster has loaded
+      pal = posterPalette(img) || accentPalette(st);
+    } else pal = accentPalette(st);
+    GLOW.key = key; GLOW.pal = pal;
+  }
+  if (!pal) pal = ['rgb(' + getComputedStyle(document.documentElement).getPropertyValue('--glow').trim() + ')', 'rgb(' + getComputedStyle(document.documentElement).getPropertyValue('--glow').trim() + ')'];
+  root.setProperty('--pg1', pal[0]); root.setProperty('--pg2', pal[1]);
+  root.setProperty('--pg-amt', light ? '.5' : '1');
+  placeGlows.forEach(f => f());
+}
+let glowT = 0;
+const glowSoon = () => { clearTimeout(glowT); glowT = setTimeout(updateGlow, 60); };
+const baseSchedule = schedule; schedule = function (...a) { baseSchedule(...a); glowSoon(); };
+const baseDrawShared = drawShared; drawShared = function (...a) { baseDrawShared(...a); glowSoon(); };
+const baseShowView = showView; showView = function (v) { baseShowView(v); glowSoon(); if (v === 'make' || v === 'shared') setTimeout(() => placeGlows.forEach(f => f()), 30); };
+new MutationObserver(glowSoon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+glowSoon();
+// a switch for it in the theme panel
+{
+  const lab = document.createElement('label'); lab.className = 'tp-glow';
+  lab.innerHTML = '<input type="checkbox" id="glowToggle"><span><b>Poster glow</b><small>The poster\'s colours light up the page.</small></span>';
+  lab.classList.add('toggle');
+  const grid = $('#tpGrid'); grid.parentNode.insertBefore(lab, grid.nextSibling);
+  const box = lab.querySelector('input'); box.checked = GLOW.on;
+  box.addEventListener('change', () => { GLOW.on = box.checked; try { localStorage.setItem('stubs.glow', GLOW.on ? 'on' : 'off'); } catch (e) {} updateGlow(); });
+}
+
+/* ---------- now showing: the newest tickets from public walls ---------- */
+async function nowShowing() {
+  if (inArtifact || location.protocol === 'file:') return;
+  let items = [];
+  try { const r = await fetch('/api/now-showing'); if (!r.ok) return; items = (await r.json()).items || []; } catch (e) { return; }
+  items = items.filter(x => x && x.title && /^[a-z0-9_.]{3,20}$/.test(x.user || ''));
+  if (items.length < 3) return;
+  const bar = document.createElement('div'); bar.className = 'now'; bar.id = 'nowShowing';
+  bar.innerHTML = '<div class="now-in"><span class="now-lbl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3.5h14v2.9a1.6 1.6 0 0 0 0 3.2v2.9H1V9.6a1.6 1.6 0 0 0 0-3.2z"/><path d="M10.5 4.5v7" stroke="var(--brass)" stroke-width="1" stroke-dasharray="1.2 1.2"/></svg><span>Now showing</span></span><div class="now-view" role="region" aria-label="Tickets people just made"><div class="now-track"></div></div></div>';
+  const track = bar.querySelector('.now-track');
+  const row = (dup) => items.map(it => {
+    const a = document.createElement('a'); a.href = '/@' + encodeURIComponent(it.user);
+    if (dup) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+    const b = document.createElement('b'); b.textContent = it.title; b.setAttribute('translate', 'no');
+    const sm = document.createElement('small'); sm.textContent = (it.episode ? it.episode + ' ' : '') + '@' + it.user; sm.setAttribute('translate', 'no');
+    a.append(b, sm); return a;
+  });
+  track.append(...row(false), ...row(true)); // twice, so the loop has no seam
+  document.querySelector('header.top').after(bar);
+  requestAnimationFrame(() => { const w = track.scrollWidth / 2; track.style.setProperty('--now-dur', Math.max(28, w / 38) + 's'); });
+}
+nowShowing();
+
+/* ---------- your year in tickets ---------- */
+const yearOf = st => (/^(\d{4})-\d\d-\d\d/.exec(String(st.date || '')) || [])[1];
+function recapYears() {
+  const ys = [...new Set(collection.map(yearOf).filter(Boolean))].sort().reverse();
+  return ys;
+}
+function defaultYear() {
+  const now = new Date(), ys = recapYears(), y = String(now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
+  return ys.includes(y) ? y : ys.includes(String(now.getFullYear())) ? String(now.getFullYear()) : ys[0];
+}
+function loadPosterImg(src) {
+  return new Promise(res => {
+    if (!src) return res(null);
+    const im = new Image(); if (!/^data:|^blob:/.test(src)) im.crossOrigin = 'anonymous';
+    im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+  });
+}
+function topOf(list, f) {
+  const m = new Map(); for (const x of list) { const k = f(x); if (k) m.set(k, (m.get(k) || 0) + 1); }
+  let best = null; for (const [k, n] of m) if (!best || n > best[1]) best = [k, n]; return best;
+}
+function fitText(ctx, str, maxW) {
+  if (ctx.measureText(str).width <= maxW) return str;
+  while (str.length > 1 && ctx.measureText(str + '…').width > maxW) str = str.slice(0, -1);
+  return str.trimEnd() + '…';
+}
+async function renderYear(year) {
+  const list = collection.filter(t => yearOf(t) === year);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const g = c.getContext('2d');
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const withPoster = list.filter(t => t.poster).sort((a, b) => (+b.rating || 0) - (+a.rating || 0) || (b.liked ? 1 : 0) - (a.liked ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
+  const posters = (await Promise.all(withPoster.slice(0, 12).map(t => loadPosterImg(t.poster)))).filter(Boolean).slice(0, 8);
+  const pal = (posters[0] && posterPalette(posters[0])) || ['hsl(40 70% 58%)', 'hsl(330 60% 50%)'];
+  // the room
+  g.fillStyle = '#1E0F17'; g.fillRect(0, 0, 1080, 1920);
+  const glow = (cx, cy, r, col, a) => { const rg = g.createRadialGradient(cx, cy, 0, cx, cy, r); g.save(); g.globalAlpha = a; rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+  glow(260, 820, 760, pal[0], .55); glow(860, 1000, 700, pal[1], .45);
+  g.fillStyle = 'rgba(20,8,14,.35)'; g.fillRect(0, 0, 1080, 1920);
+  // marquee sign
+  g.save(); g.font = font(44, F.play, 900); const sw = g.measureText('Ticket Store').width + 90, sx = 540 - sw / 2;
+  g.fillStyle = '#2E1824'; g.beginPath(); g.roundRect ? g.roundRect(sx, 70, sw, 92, 16) : g.rect(sx, 70, sw, 92); g.fill();
+  const per = 2 * (sw + 92), n = Math.round(per / 22);
+  for (let i = 0; i < n; i++) {
+    let d = i / n * per, px, py;
+    if (d < sw) { px = sx + d; py = 74; } else if ((d -= sw) < 92) { px = sx + sw - 4; py = 70 + d; } else if ((d -= 92) < sw) { px = sx + sw - d; py = 158; } else { d -= sw; px = sx + 4; py = 162 - d; }
+    g.beginPath(); g.arc(px, py, 4.2, 0, Math.PI * 2); g.fillStyle = i % 3 ? 'rgba(214,168,78,.55)' : '#F2CD7E'; g.shadowColor = i % 3 ? 'transparent' : 'rgba(242,205,126,.9)'; g.shadowBlur = 10; g.fill();
+  }
+  g.shadowColor = 'rgba(242,205,126,.5)'; g.shadowBlur = 18; g.fillStyle = '#F2CD7E'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Ticket Store', 540, 118);
+  g.restore();
+  text(g, tr('My year in tickets'), 540, 262, { font: font(40, F.inst, 600), color: '#D9C8D0', align: 'center' });
+  text(g, year, 540, 470, { font: font(220, F.play, 900), color: '#F2CD7E', align: 'center', glow: 'rgba(242,205,126,.35)', glowBlur: 40 });
+  // posters, or the newest tickets when there aren't enough posters
+  const top = 560;
+  let bottom = top;
+  if (posters.length >= 4) {
+    const rows = posters.length >= 8 ? 2 : 1, cols = 4, pw = rows === 2 ? 190 : 220, ph = pw * 1.5, gap = 20, x0 = 540 - (cols * pw + (cols - 1) * gap) / 2;
+    bottom = top + rows * ph + (rows - 1) * gap;
+    posters.slice(0, rows * cols).forEach((im, i) => {
+      const x = x0 + (i % cols) * (pw + gap), y = top + Math.floor(i / cols) * (ph + gap);
+      g.save(); g.translate(x + pw / 2, y + ph / 2); g.rotate(((i * 37) % 7 - 3) * .006);
+      g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+      g.beginPath(); g.roundRect ? g.roundRect(-pw / 2, -ph / 2, pw, ph, 12) : g.rect(-pw / 2, -ph / 2, pw, ph); g.fillStyle = '#000'; g.fill();
+      g.shadowColor = 'transparent'; g.clip(); drawCover(g, im, -pw / 2, -ph / 2, pw, ph); g.restore();
+    });
+  } else {
+    const recent = [...list].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 2);
+    for (let i = 0; i < recent.length; i++) {
+      const st = recent[i], img = await loadPosterImg(st.poster);
+      const tc = renderTicket(document.createElement('canvas'), { ...defaults(), ...st }, 'front', img, 1);
+      const tw = 940, th = tw * H / W;
+      g.save(); g.translate(540, top + 200 + i * 330); g.rotate(i ? .03 : -.035);
+      g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.shadowOffsetY = 20; g.drawImage(tc, -tw / 2, -th / 2, tw, th); g.restore();
+    }
+    bottom = top + 200 + (recent.length - 1) * 330 + 190;
+  }
+  // the numbers
+  const films = list.filter(t => t.kind !== 'tv').length, eps = list.length - films;
+  const mins = list.reduce((a, t) => a + (+t.runtime || 0), 0), cine = list.filter(t => !t.home).length, home = list.length - cine;
+  const big = [[String(list.length), tr(list.length === 1 ? 'ticket' : 'tickets')]];
+  if (mins >= 60) big.push([String(Math.round(mins / 60)), tr('hours watched')]);
+  if (cine) big.push([String(cine), tr('in a cinema')]);
+  if (home) big.push([String(home), tr('at home')]);
+  if (eps && big.length < 4) big.push([String(eps), tr(eps === 1 ? 'series episode' : 'series episodes')]);
+  const sy = bottom + 150;
+  big.slice(0, 4).forEach(([v, l], i) => {
+    const x = i % 2 ? 600 : 110, y = sy + Math.floor(i / 2) * 135;
+    text(g, v, x, y, { font: font(86, F.play, 900), color: '#F3ECDF' });
+    g.font = font(86, F.play, 900); const vw = g.measureText(v).width;
+    text(g, l, x + vw + 18, y, { font: font(32, F.inst, 500), color: '#D9C8D0', maxW: 430 - vw });
+  });
+  const rows = [];
+  const cin = topOf(list.filter(t => !t.home), t => String(t.cinema || '').trim());
+  if (cin && cin[1] > 1) rows.push([tr('Most visited cinema'), `${cin[0]} (${cin[1]})`]);
+  const dir = topOf(list.flatMap(t => String(t.director || '').split(/\s*&\s*|\s*,\s*/).map(d => ({ d }))), x => x.d.trim());
+  if (dir && dir[1] > 1) rows.push([tr('Most watched director'), `${dir[0]} (${dir[1]})`]);
+  const best = [...list].filter(t => +t.rating > 0).sort((a, b) => +b.rating - +a.rating || (b.liked ? 1 : 0) - (a.liked ? 1 : 0))[0];
+  if (best) rows.push([tr('Highest rated'), `${best.title || ''}  ${'★'.repeat(Math.floor(+best.rating))}${+best.rating % 1 ? '½' : ''}`]);
+  const mon = topOf(list, t => String(t.date || '').slice(5, 7));
+  if (mon && list.length > 2) {
+    const name = new Intl.DateTimeFormat(LANG, { month: 'long' }).format(new Date(+year, +mon[0] - 1, 1));
+    rows.push([tr('Busiest month'), `${name} (${mon[1]})`]);
+  }
+  const ry = sy + (Math.ceil(Math.min(4, big.length) / 2) - 1) * 135 + 125;
+  rows.slice(0, Math.max(1, Math.floor((1800 - ry) / 78) + 1)).forEach(([l, v], i) => {
+    const y = ry + i * 78;
+    g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(110, y - 46, 860, 1.5);
+    text(g, l, 110, y, { font: font(30, F.inst, 500), color: '#D9C8D0' });
+    g.font = font(34, F.inst, 700); const lw = (g.font = font(30, F.inst, 500), g.measureText(l).width);
+    g.font = font(34, F.inst, 700);
+    text(g, fitText(g, v, 860 - lw - 30), 970, y, { font: font(34, F.inst, 700), color: '#F3ECDF', align: 'right' });
+  });
+  const who = session && session.username ? '@' + session.username : '';
+  if (who) text(g, who, 110, 1862, { font: font(30, F.inst, 600), color: '#F2CD7E' });
+  text(g, 'ticket-store.netlify.app', who ? 970 : 540, 1862, { font: font(28, F.inst, 600), color: 'rgba(255,255,255,.55)', align: who ? 'right' : 'center' });
+  return c;
+}
+{
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn yr-btn'; btn.id = 'yearBtn'; btn.hidden = true;
+  btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.9 5.1L15 6l-4 3.6L12.2 15 8 12.2 3.8 15 5 9.6 1 6l5.1-.9z"/></svg><span></span>';
+  $('#lbOpen').before(btn);
+  const modal = document.createElement('div'); modal.className = 'modal'; modal.id = 'yearModal'; modal.hidden = true;
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'yearTitle');
+  modal.innerHTML = `<div class="modal-card yr-card"><h3 id="yearTitle"></h3><p class="hint">Your films and series, counted up on one picture. Post it to your story or keep it.</p>
+    <div class="seg yr-years" id="yrYears" role="group" aria-label="Year"></div>
+    <img class="yr-prev" id="yrPrev" alt="">
+    <div class="share-actions"><button type="button" class="btn primary" id="yrDl">Download</button><button type="button" class="btn" id="yrShare" hidden>Share…</button><span class="spacer"></span><button type="button" class="btn" id="yrClose">Close</button></div></div>`;
+  document.body.appendChild(modal);
+  let cur = null, blob = null, url = null;
+  const title = y => tr('Your {year} in tickets', { year: y });
+  const draw = async y => {
+    cur = y; $('#yearTitle').textContent = title(y);
+    modal.querySelectorAll('[data-yr]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.yr === y)));
+    $('#yrPrev').alt = title(y); $('#yrPrev').style.opacity = '.4';
+    const c = await renderYear(y); if (cur !== y) return;
+    blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
+    $('#yrPrev').src = url; $('#yrPrev').style.opacity = '';
+    const file = new File([blob], `ticket-store-${y}.png`, { type: 'image/png' });
+    $('#yrShare').hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+  };
+  const sync = () => {
+    const y = defaultYear();
+    btn.hidden = !y;
+    if (y) btn.querySelector('span').textContent = title(y);
+  };
+  btn.addEventListener('click', () => {
+    const ys = recapYears(); const wrap = $('#yrYears'); wrap.hidden = ys.length < 2;
+    wrap.innerHTML = ys.slice(0, 6).map(y => `<button type="button" data-yr="${y}" aria-pressed="false">${y}</button>`).join('');
+    wrap.querySelectorAll('[data-yr]').forEach(b => b.addEventListener('click', () => draw(b.dataset.yr)));
+    modal.hidden = false; draw(defaultYear()); $('#yrDl').focus();
+  });
+  $('#yrDl').addEventListener('click', () => { if (blob) saveBlob(`ticket-store-${cur}.png`, blob); });
+  $('#yrShare').addEventListener('click', () => {
+    if (!blob) return;
+    navigator.share({ files: [new File([blob], `ticket-store-${cur}.png`, { type: 'image/png' })], title: title(cur) }).catch(() => {});
+  });
+  const close = () => { modal.hidden = true; btn.focus(); };
+  $('#yrClose').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+  const baseRenderWall = renderWall; renderWall = function (...a) { baseRenderWall(...a); sync(); };
+  document.addEventListener('langchange', sync);
+  sync();
+}
+
+/* ---------- story: straight to Instagram or WhatsApp from a phone ---------- */
+{
+  const story = document.querySelector('[data-dl="story"]');
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'storyShare'; b.hidden = true;
+  b.innerHTML = 'Share as a story <small>Instagram, WhatsApp and more</small>';
+  story.after(b);
+  try { b.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'x.png', { type: 'image/png' })] })); } catch (e) {}
+  b.addEventListener('click', async () => {
+    $('#dlMenu').open = false;
+    const c = await exportCanvas('story'), blob = await toBlob(c);
+    const file = new File([blob], `${slug(S)}-story.png`, { type: 'image/png' });
+    navigator.share({ files: [file], title: S.title || 'Ticket' }).catch(() => {});
+  });
+}
+
+/* ---------- the marquee lights run, and in December it snows ---------- */
+{
+  const mq = $('#homeLink');
+  const wrap = document.createElement('span'); wrap.className = 'bulbs'; wrap.setAttribute('aria-hidden', 'true');
+  mq.appendChild(wrap);
+  const lay = () => {
+    const w = mq.offsetWidth, h = mq.offsetHeight; if (!w || !h) return;
+    const ins = 3, r = 11, sw = w - 2 * ins, sh = h - 2 * ins;
+    const straight = 2 * (sw - 2 * r) + 2 * (sh - 2 * r), arc = 2 * Math.PI * r, per = straight + arc;
+    const n = Math.max(12, Math.round(per / 15) - (Math.round(per / 15) % 3));
+    const pt = d => {
+      const segs = [['l', sw - 2 * r], ['a', Math.PI * r / 2, 0], ['l', sh - 2 * r], ['a', Math.PI * r / 2, 1], ['l', sw - 2 * r], ['a', Math.PI * r / 2, 2], ['l', sh - 2 * r], ['a', Math.PI * r / 2, 3]];
+      const starts = [[ins + r, ins, 1, 0], null, [w - ins, ins + r, 0, 1], null, [w - ins - r, h - ins, -1, 0], null, [ins, h - ins - r, 0, -1], null];
+      const centers = [null, [w - ins - r, ins + r], null, [w - ins - r, h - ins - r], null, [ins + r, h - ins - r], null, [ins + r, ins + r]];
+      for (let i = 0; i < segs.length; i++) {
+        const len = segs[i][1];
+        if (d <= len || i === segs.length - 1) {
+          if (segs[i][0] === 'l') { const [x, y, dx, dy] = starts[i]; return [x + dx * d, y + dy * d]; }
+          const [cx, cy] = centers[i], a0 = -Math.PI / 2 + segs[i][2] * Math.PI / 2, a = a0 + d / r;
+          return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+        }
+        d -= len;
+      }
+      return [0, 0];
+    };
+    wrap.innerHTML = '';
+    for (let i = 0; i < n; i++) { const [x, y] = pt(i / n * per); const b = document.createElement('i'); b.className = 'p' + (i % 3); b.style.left = x.toFixed(1) + 'px'; b.style.top = y.toFixed(1) + 'px'; wrap.appendChild(b); }
+    mq.classList.add('has-bulbs');
+    if (snow) snow();
+  };
+  let snow = null;
+  const now = new Date();
+  if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) {
+    const cap = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); cap.setAttribute('class', 'snowcap'); cap.setAttribute('aria-hidden', 'true');
+    mq.appendChild(cap);
+    snow = () => {
+      const w = mq.offsetWidth - 8; cap.setAttribute('viewBox', `0 0 ${w} 16`); cap.setAttribute('preserveAspectRatio', 'none');
+      let d = `M0 14 Q2 8 8 9`, x = 8, k = 1;
+      while (x < w - 10) { const step = 14 + (k * 37) % 19, hgt = 3 + (k * 53) % 6; d += ` Q${x + step / 2} ${9 - hgt} ${Math.min(w - 6, x + step)} ${8 + (k % 3)}`; x += step; k++; }
+      d += ` Q${w - 1} 9 ${w} 14 Z`;
+      cap.innerHTML = `<path d="${d}" fill="#fff"/><path d="${d}" fill="none" stroke="rgba(190,210,235,.7)" stroke-width="1"/>`;
+    };
+    if (!REDUCED.matches) {
+      const fl = document.createElement('span'); fl.className = 'flakes'; fl.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 14; i++) {
+        const f = document.createElement('i'), s = 2 + (i * 7) % 3;
+        f.style.cssText = `left:${(i * 61) % 100}%;width:${s}px;height:${s}px;animation-duration:${6 + (i * 13) % 5}s;animation-delay:-${(i * 1.7) % 8}s;--dx:${(i % 2 ? 1 : -1) * (6 + i % 9)}px`;
+        fl.appendChild(f);
+      }
+      mq.appendChild(fl);
+    }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(lay).observe(mq);
+  lay();
+  if (document.fonts) document.fonts.ready.then(lay);
+}
+
+/* ---------- first look: print the ticket that's on screen ---------- */
+if (!$('#viewMake').hidden) printTicket('make');
+{
+  // a shared link: print the shared ticket once it has arrived
+  const beam = $('#sharedBeam');
+  if (beam.hidden) new MutationObserver((m, o) => { if (!beam.hidden) { o.disconnect(); printTicket('shared'); } }).observe(beam, { attributes: true, attributeFilter: ['hidden'] });
+}
 
 </script>
 </body>
