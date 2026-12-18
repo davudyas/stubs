@@ -605,21 +605,6 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
 .tp-glow{display:flex;align-items:center;gap:12px;margin:12px 2px 2px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;grid-column:1/-1}
 .tp-glow span{display:flex;flex-direction:column}
 .tp-glow small{color:var(--dust);font-size:12.5px}
-/* now showing */
-.now{max-width:1500px;margin:0 auto;padding:0 28px 6px}
-.now-in{display:flex;align-items:center;gap:14px;min-height:44px;border-block:1px solid var(--line);overflow:hidden}
-.now-lbl{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 var(--ui-font,inherit);letter-spacing:.02em;color:var(--on-accent);background:var(--brass);padding:6px 10px 6px 8px;border-radius:7px}
-.now-lbl svg{width:14px;height:14px}
-.now-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)}
-.now-track{display:flex;width:max-content;animation:nowRoll var(--now-dur,60s) linear infinite}
-.now-view:hover .now-track,.now-view:focus-within .now-track{animation-play-state:paused}
-.now-track a{display:inline-flex;align-items:baseline;gap:7px;padding:10px 18px 10px 0;color:var(--screen);text-decoration:none;white-space:nowrap;font-size:14.5px}
-.now-track a::after{content:"";width:5px;height:5px;margin-left:12px;border-radius:50%;background:var(--brass);align-self:center;opacity:.7}
-.now-track a b{font-weight:600}
-.now-track a small{color:var(--dust);font-size:13px}
-.now-track a:hover b,.now-track a:focus-visible b{color:var(--brass-hi);text-decoration:underline;text-underline-offset:3px}
-@keyframes nowRoll{to{transform:translateX(-50%)}}
-@media (max-width:620px){.now{padding:0 16px 4px}.now-lbl span{display:none}.now-lbl{padding:6px}}
 /* year in tickets */
 .yr-btn{border-color:rgba(var(--glow),.55);background:linear-gradient(135deg,rgba(var(--glow),.16),rgba(var(--glow),.04))}
 .yr-btn svg{width:16px;height:16px;margin-right:6px;vertical-align:-3px;color:var(--brass-hi)}
@@ -648,7 +633,7 @@ footer .suggest a{color:var(--brass-hi);font-weight:600}
 /* shared ticket on phones: the way in comes first */
 @media (max-width:620px){#sharedBar>#sMake{order:-1;flex:1 1 100%;justify-content:center;text-align:center}}
 @media (prefers-reduced-motion:reduce){
-  .tilt.printing{animation:none}.bulbs,.bulbs i{animation:none}.bulbs i{opacity:1}.flakes{display:none}.now-track{animation:none}.now-view{overflow-x:auto}
+  .tilt.printing{animation:none}.bulbs,.bulbs i{animation:none}.bulbs i{opacity:1}.flakes{display:none}
   :root{transition:none}}
 </style>
 </head>
@@ -2877,8 +2862,6 @@ const I18N_ROWS = [
   ['Make yours for {title}', '{title} için kendi biletini yap', 'Mach deins für {title}'],
   ['Poster glow', 'Afiş ışıltısı', 'Poster-Leuchten'],
   ['The poster\'s colours light up the page.', 'Afişin renkleri sayfayı aydınlatır.', 'Die Farben des Posters bringen die Seite zum Leuchten.'],
-  ['Now showing', 'Vizyonda', 'Jetzt im Programm'],
-  ['Tickets people just made', 'Az önce yapılan biletler', 'Tickets, die gerade gemacht wurden'],
   ['My year in tickets', 'Biletlerle yılım', 'Mein Jahr in Tickets'],
   ['Your {year} in tickets', 'Biletlerle {year} yılın', 'Dein {year} in Tickets'],
   ['Your films and series, counted up on one picture. Post it to your story or keep it.', 'Filmlerin ve dizilerin tek bir görselde. Hikâyende paylaş ya da sakla.', 'Deine Filme und Serien, zusammengezählt auf einem Bild. Teil es in deiner Story oder behalt es.'],
@@ -4929,7 +4912,7 @@ $('#guideBtn').addEventListener('click', startGuide);
 })();
 
 /* ===== eye-catchers: the ticket prints itself, tilts and catches the light, the poster lights up the
-   page, "Now showing", your year in tickets, running marquee lights and December snow ===== */
+   page, your year in tickets, running marquee lights and December snow ===== */
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- words for mouse users, and the example ticket in the visitor's language ---------- */
@@ -5087,29 +5070,6 @@ glowSoon();
   const box = lab.querySelector('input'); box.checked = GLOW.on;
   box.addEventListener('change', () => { GLOW.on = box.checked; try { localStorage.setItem('stubs.glow', GLOW.on ? 'on' : 'off'); } catch (e) {} updateGlow(); });
 }
-
-/* ---------- now showing: the newest tickets from public walls ---------- */
-async function nowShowing() {
-  if (inArtifact || location.protocol === 'file:') return;
-  let items = [];
-  try { const r = await fetch('/api/now-showing'); if (!r.ok) return; items = (await r.json()).items || []; } catch (e) { return; }
-  items = items.filter(x => x && x.title && /^[a-z0-9_.]{3,20}$/.test(x.user || ''));
-  if (items.length < 3) return;
-  const bar = document.createElement('div'); bar.className = 'now'; bar.id = 'nowShowing';
-  bar.innerHTML = '<div class="now-in"><span class="now-lbl"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3.5h14v2.9a1.6 1.6 0 0 0 0 3.2v2.9H1V9.6a1.6 1.6 0 0 0 0-3.2z"/><path d="M10.5 4.5v7" stroke="var(--brass)" stroke-width="1" stroke-dasharray="1.2 1.2"/></svg><span>Now showing</span></span><div class="now-view" role="region" aria-label="Tickets people just made"><div class="now-track"></div></div></div>';
-  const track = bar.querySelector('.now-track');
-  const row = (dup) => items.map(it => {
-    const a = document.createElement('a'); a.href = '/@' + encodeURIComponent(it.user);
-    if (dup) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
-    const b = document.createElement('b'); b.textContent = it.title; b.setAttribute('translate', 'no');
-    const sm = document.createElement('small'); sm.textContent = (it.episode ? it.episode + ' ' : '') + '@' + it.user; sm.setAttribute('translate', 'no');
-    a.append(b, sm); return a;
-  });
-  track.append(...row(false), ...row(true)); // twice, so the loop has no seam
-  document.querySelector('header.top').after(bar);
-  requestAnimationFrame(() => { const w = track.scrollWidth / 2; track.style.setProperty('--now-dur', Math.max(28, w / 38) + 's'); });
-}
-nowShowing();
 
 /* ---------- your year in tickets ---------- */
 const yearOf = st => (/^(\d{4})-\d\d-\d\d/.exec(String(st.date || '')) || [])[1];
